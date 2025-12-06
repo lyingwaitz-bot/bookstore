@@ -3,6 +3,16 @@
     <h1>書語者書店</h1>
     <div class="subtitle">在字裡行間，遇見你自己</div>
 
+  <!-- 今日推薦書單 -->
+    <div class="daily-picks">
+      <h2>📖 今日推薦書單</h2>
+      <ul>
+        <li>《房思琪的初戀樂園》— 為那些想看見真相的人</li>
+        <li>《百年孤寂》— 給正在穿越混亂的靈魂</li>
+        <li>《沉默的大多數》— 給想說話卻說不出口的人</li>
+      </ul>
+    </div>
+
     <!-- 心情選單 -->
     <select v-model="selectedMood" @change="recommendByMood">
       <option disabled value="">請選擇你的今日心情</option>
@@ -38,17 +48,29 @@
         <li v-for="book in categoryBooks" :key="book">{{ book }}</li>
       </ul>
     </div>
-
-    <!-- 今日推薦書單 -->
-    <div class="daily-picks">
-      <h2>📖 今日推薦書單</h2>
-      <ul>
-        <li>《房思琪的初戀樂園》— 為那些想看見真相的人</li>
-        <li>《百年孤寂》— 給正在穿越混亂的靈魂</li>
-        <li>《沉默的大多數》— 給想說話卻說不出口的人</li>
-      </ul>
-    </div>
   </div>
+
+  <!-- 品牌簡介 -->
+<section class="about">
+  <h2>關於我們</h2>
+  <p>書語者書店是一個結合文字、情緒與靈魂的詩意空間。我們不只是販售書籍，而是透過閱讀、音樂、電影與展覽，陪伴你在日常中找回內在的節奏與感受。</p >
+
+  <h3>🌿 網站服務</h3>
+  <ul>
+    <li><strong>書籍推薦：</strong>依據你的每日心情，推薦最貼近你當下狀態的書單。</li>
+    <li><strong>音樂選集：</strong>搭配書單與心情，提供精選音樂播放清單。</li>
+    <li><strong>電影與展覽：</strong>推薦與書籍主題呼應的延伸內容。</li>
+    <li><strong>訂閱與提醒：</strong>每日詩句與靈感，準時抵達。</li>
+  </ul>
+
+  <h3>🧑‍💻 我們是誰</h3>
+  <p>我們是一群將技術與詩意交織的創作者，喜歡在 Vue 元件與 HTML 結構中尋找情感的節奏，將每一段程式碼視為一首詩的骨架。</p >
+
+  <h3>🏢 品牌願景</h3>
+  <p>書語者書店不僅是創作實驗場，也是一個具備擴展潛力的品牌原型。我們希望讓每個人都能在數位世界中，找到屬於自己的文字棲息地。</p >
+
+  <p class="quote">「書語者書店，是一場關於感受的練習。在這裡，每一頁都是你與自己相遇的入口。」</p >
+</section>
 </template>
 
 <script setup>
@@ -270,5 +292,41 @@ button:hover {
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(20px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+.about {
+  margin-top: 80px;
+  padding: 40px 20px;
+  background-color: #fffdf9;
+  border-top: 1px solid #e0dcd2;
+  font-family: 'Zhi Mang Xing', cursive;
+  line-height: 1.8;
+  color: var(--text-color);
+  text-align: left;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.about h2, .about h3 {
+  color: var(--primary-color);
+  margin-top: 24px;
+}
+
+.about ul {
+  padding-left: 20px;
+  list-style: disc;
+}
+
+.about li {
+  margin-bottom: 12px;
+}
+
+.about .quote {
+  margin-top: 40px;
+  font-style: italic;
+  color: var(--accent-color);
+  border-left: 4px solid var(--accent-color);
+  padding-left: 16px;
 }
 </style>
